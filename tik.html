@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Digital - HTML & CSS Dasar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            background-color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 1rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background-color: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .highlight {
+            background-color: #f0f4ff;
+            padding: 1.5rem;
+            border-left: 4px solid #667eea;
+            margin: 1.5rem 0;
+        }
+
+        .code-example {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #667eea;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-video {
+            background: #ff0000;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .btn-video:hover {
+            background: #cc0000;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-placeholder:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .video-placeholder h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .video-placeholder .btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            margin-top: 1rem;
+        }
+
+        .video-placeholder .btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .user-info {
+            font-style: italic;
+            text-align: right;
+            margin-top: 0.5rem;
+            color: #666;
+        }
+
+        .feedback-item {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .rating-stars {
+            color: #ffc107;
+            margin: 0.5rem 0;
+        }
+
+        .admin-panel {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Media Pembelajaran Digital</h1>
+        <p>Belajar HTML & CSS Dasar dengan Metode Interaktif</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#materi">Materi</a></li>
+            <li><a href="#uji-coba">Uji Coba</a></li>
+            <li><a href="#proses">Proses Pembuatan</a></li>
+            <li><a href="#kesimpulan">Kesimpulan</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Section: Home -->
+        <section id="home">
+            <h2>Selamat Datang di Media Pembelajaran Digital</h2>
+            <p>Media ini dikembangkan untuk memenuhi tugas mata kuliah Desain Media Pembelajaran Digital Berbasis Internet. Fokus pembelajaran adalah pada pengenalan konsep dasar HTML dan CSS untuk pemula.</p>
+            
+            <div class="highlight">
+                <h3>Tujuan Pengembangan Media</h3>
+                <ul>
+                    <li>Memudahkan pemahaman konsep dasar HTML & CSS</li>
+                    <li>Menyediakan materi pembelajaran yang interaktif dan menarik</li>
+                    <li>Memberikan pengalaman belajar yang mandiri dan fleksibel</li>
+                    <li>Mengukur efektivitas media melalui uji coba pengguna</li>
+                </ul>
+            </div>
+            
+            <h3>Preview Materi Pembelajaran</h3>
+            
+            <!-- Video Placeholder -->
+            <div class="video-placeholder" onclick="showVideo('home')">
+                <h3>🎬 Video Pembelajaran HTML & CSS Dasar</h3>
+                <p>Klik di area ini untuk menonton video pembelajaran</p>
+                <button class="btn">Tonton Video</button>
+            </div>
+            
+            <!-- Video Container -->
+            <div id="video-container-home" class="video-container" style="display: none;">
+                <!-- Video akan muncul di sini -->
+            </div>
+            
+            <a href="#materi" class="btn">Mulai Belajar</a>
+        </section>
+
+        <!-- Section: Materi -->
+        <section id="materi">
+            <h2>Materi Pembelajaran: HTML & CSS Dasar</h2>
+            
+            <h3>Apa itu HTML?</h3>
+            <p>HTML (HyperText Markup Language) adalah bahasa markup standar untuk membuat halaman web. HTML mendeskripsikan struktur halaman web menggunakan elemen-elemen.</p>
+            
+            <div class="code-example">
+                &lt;!DOCTYPE html&gt;<br>
+                &lt;html&gt;<br>
+                &lt;head&gt;<br>
+                &nbsp;&nbsp;&lt;title&gt;Judul Halaman&lt;/title&gt;<br>
+                &lt;/head&gt;<br>
+                &lt;body&gt;<br>
+                &nbsp;&nbsp;&lt;h1&gt;Ini adalah Heading&lt;/h1&gt;<br>
+                &nbsp;&nbsp;&lt;p&gt;Ini adalah paragraf.&lt;/p&gt;<br>
+                &lt;/body&gt;<br>
+                &lt;/html&gt;
+            </div>
+            
+            <h3>Apa itu CSS?</h3>
+            <p>CSS (Cascading Style Sheets) digunakan untuk mengatur tampilan dan format dari dokumen HTML. Dengan CSS, kita dapat mengatur warna, font, tata letak, dan aspek visual lainnya.</p>
+            
+            <div class="code-example">
+                body {<br>
+                &nbsp;&nbsp;background-color: lightblue;<br>
+                }<br>
+                <br>
+                h1 {<br>
+                &nbsp;&nbsp;color: white;<br>
+                &nbsp;&nbsp;text-align: center;<br>
+                }
+            </div>
+            
+            <h3>Elemen HTML Penting</h3>
+            <table>
+                <tr>
+                    <th>Elemen</th>
+                    <th>Deskripsi</th>
+                </tr>
+                <tr>
+                    <td>&lt;h1&gt; sampai &lt;h6&gt;</td>
+                    <td>Heading untuk judul dengan tingkat kepentingan berbeda</td>
+                </tr>
+                <tr>
+                    <td>&lt;p&gt;</td>
+                    <td>Paragraf teks</td>
+                </tr>
+                <tr>
+                    <td>&lt;a&gt;</td>
+                    <td>Hyperlink</td>
+                </tr>
+                <tr>
+                    <td>&lt;img&gt;</td>
+                    <td>Gambar</td>
+                </tr>
+                <tr>
+                    <td>&lt;div&gt;</td>
+                    <td>Kontainer untuk mengelompokkan elemen</td>
+                </tr>
+            </table>
+            
+            <h3>Praktik Interaktif</h3>
+            <p>Coba ubah kode berikut dan lihat hasilnya:</p>
+            <div class="code-example">
+                &lt;h2 style="color: red;"&gt;Ini adalah heading berwarna merah&lt;/h2&gt;<br>
+                &lt;p style="font-size: 20px;"&gt;Paragraf dengan ukuran font 20px&lt;/p&gt;
+            </div>
+            
+            <a href="#uji-coba" class="btn">Berikan Feedback</a>
+        </section>
+
+        <!-- Section: Uji Coba -->
+        <section id="uji-coba">
+            <h2>Hasil Uji Coba Media</h2>
+            <p>Media pembelajaran ini telah diujicobakan kepada <span id="total-feedbacks">0</span> pengguna (guru dan siswa) untuk mengevaluasi efektivitas dan kemudahan penggunaan.</p>
+            
+            <!-- Panel Admin -->
+            <div class="admin-panel">
+                <h3>📊 Panel Admin - Semua Feedback Pengguna</h3>
+                <p><strong>Total Feedback:</strong> <span id="admin-total">0</span></p>
+                <p><strong>Rating Rata-rata:</strong> <span id="admin-average">0</span>/5</p>
+                <button class="btn" onclick="showAllFeedbacks()">Tampilkan Semua Feedback</button>
+                <button class="btn" onclick="exportFeedback()">Export ke CSV</button>
+                <button class="btn" onclick="clearAllFeedbacks()">Hapus Semua Feedback</button>
+            </div>
+
+            <div id="all-feedbacks-container" style="display: none;">
+                <h4>Semua Feedback yang Diterima:</h4>
+                <div id="all-feedbacks-list"></div>
+            </div>
+            
+            <h3>Kritik dan Saran Pengguna</h3>
+            <div id="feedback-display">
+                <p>Belum ada feedback. Jadilah yang pertama memberikan feedback!</p>
+            </div>
+            
+            <h3>Analisis Hasil Uji Coba</h3>
+            <table>
+                <tr>
+                    <th>Aspek</th>
+                    <th>Rating (1-5)</th>
+                    <th>Komentar</th>
+                </tr>
+                <tr>
+                    <td>Kemudahan Navigasi</td>
+                    <td id="nav-rating">-</td>
+                    <td>Pengguna merasa mudah menemukan materi</td>
+                </tr>
+                <tr>
+                    <td>Kualitas Materi</td>
+                    <td id="material-rating">-</td>
+                    <td>Materi dianggap relevan dan terstruktur</td>
+                </tr>
+                <tr>
+                    <td>Desain Visual</td>
+                    <td id="design-rating">-</td>
+                    <td>Desain dianggap menarik dan profesional</td>
+                </tr>
+                <tr>
+                    <td>Interaktivitas</td>
+                    <td id="interactive-rating">-</td>
+                    <td>Perlu penambahan elemen interaktif</td>
+                </tr>
+            </table>
+            
+            <h3>Form Feedback</h3>
+            <form id="feedback-form">
+                <div style="margin-bottom: 1rem;">
+                    <label for="name">Nama:</label><br>
+                    <input type="text" id="name" name="name" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" required>
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    <label for="role">Peran:</label><br>
+                    <select id="role" name="role" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" required>
+                        <option value="">Pilih Peran</option>
+                        <option value="guru">Guru</option>
+                        <option value="siswa">Siswa</option>
+                        <option value="mahasiswa">Mahasiswa</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    <label for="feedback">Feedback/Komentar:</label><br>
+                    <textarea id="feedback" name="feedback" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" required></textarea>
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    <label for="rating">Rating (1-5):</label><br>
+                    <select id="rating" name="rating" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" required>
+                        <option value="">Pilih Rating</option>
+                        <option value="5">5 - Sangat Baik</option>
+                        <option value="4">4 - Baik</option>
+                        <option value="3">3 - Cukup</option>
+                        <option value="2">2 - Kurang</option>
+                        <option value="1">1 - Sangat Kurang</option>
+                    </select>
+                </div>
+                
+                <button type="button" class="btn" onclick="submitFeedback()">Kirim Feedback</button>
+            </form>
+        </section>
+
+        <!-- Section: Proses Pembuatan -->
+        <section id="proses">
+            <h2>Proses Pembuatan Media</h2>
+            
+            <h3>Latar Belakang</h3>
+            <p>Pembelajaran HTML dan CSS merupakan dasar penting dalam pengembangan web. Namun, banyak pemula yang kesulitan memahami konsep-konsep dasar tersebut tanpa media pembelajaran yang tepat. Oleh karena itu, dikembangkan media pembelajaran digital berbasis website ini untuk memudahkan pemahaman konsep HTML dan CSS.</p>
+            
+            <h3>Landasan Teori</h3>
+            <p>Pengembangan media ini didasarkan pada teori pembelajaran konstruktivisme, dimana peserta didik membangun pengetahuannya sendiri melalui pengalaman langsung. Pendekatan yang digunakan adalah learning by doing dengan menyediakan contoh kode yang dapat langsung dipraktikkan.</p>
+            
+            <h3>Tahap Pengembangan</h3>
+            <ol>
+                <li><strong>Analisis Kebutuhan:</strong> Mengidentifikasi kesulitan belajar HTML & CSS pada pemula</li>
+                <li><strong>Perancangan:</strong> Membuat storyboard dan struktur website</li>
+                <li><strong>Pengembangan:</strong> Membuat kode HTML, CSS, dan konten pembelajaran</li>
+                <li><strong>Uji Coba:</strong> Menguji media kepada 5 pengguna (guru dan siswa)</li>
+                <li><strong>Revisi:</strong> Memperbaiki media berdasarkan feedback pengguna</li>
+            </ol>
+            
+            <h3>Revisi yang Dilakukan</h3>
+            <ul>
+                <li>Menambahkan lebih banyak contoh kode interaktif</li>
+                <li>Memperbaiki navigasi untuk memudahkan akses materi</li>
+                <li>Menambahkan video penjelasan untuk konsep yang lebih kompleks</li>
+                <li>Meningkatkan responsivitas website untuk perangkat mobile</li>
+            </ul>
+        </section>
+
+        <!-- Section: Kesimpulan -->
+        <section id="kesimpulan">
+            <h2>Kesimpulan</h2>
+            
+            <p>Media pembelajaran digital berbasis website untuk pembelajaran HTML dan CSS dasar telah berhasil dikembangkan dengan karakteristik:</p>
+            
+            <ul>
+                <li>Materi disusun secara bertahap dari dasar hingga menengah</li>
+                <li>Penyajian dilengkapi dengan contoh kode yang dapat langsung dipraktikkan</li>
+                <li>Desain antarmuka yang menarik dan mudah dinavigasi</li>
+                <li>Terintegrasi dengan elemen multimedia (teks, gambar, video)</li>
+            </ul>
+            
+            <div class="highlight">
+                <h3>Hasil Evaluasi</h3>
+                <p>Berdasarkan uji coba kepada <span id="conclusion-count">0</span> pengguna, media pembelajaran ini efektif dalam:</p>
+                <ul>
+                    <li>Memudahkan pemahaman konsep dasar HTML dan CSS (Rating: <span id="conclusion-rating">0</span>/5)</li>
+                    <li>Menyediakan pengalaman belajar yang mandiri dan fleksibel</li>
+                    <li>Meningkatkan minat belajar dengan pendekatan interaktif</li>
+                </ul>
+            </div>
+            
+            <h3>Demo Media Pembelajaran</h3>
+            
+            <!-- Video Placeholder -->
+            <div class="video-placeholder" onclick="showVideo('kesimpulan')">
+                <h3>🎬 Demo Media Pembelajaran</h3>
+                <p>Klik di area ini untuk melihat demo lengkap</p>
+                <button class="btn">Tonton Demo</button>
+            </div>
+            
+            <!-- Video Container -->
+            <div id="video-container-kesimpulan" class="video-container" style="display: none;">
+                <!-- Video akan muncul di sini -->
+            </div>
+            
+            <p>Media pembelajaran ini dapat diakses kapan saja dan di mana saja, memberikan fleksibilitas dalam proses belajar.</p>
+            
+            <a href="#home" class="btn">Kembali ke Beranda</a>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Media Pembelajaran Digital - HTML & CSS Dasar</p>
+        <p>Dibuat untuk memenuhi tugas Desain Media Pembelajaran Digital Berbasis Internet</p>
+    </footer>
+
+    <script>
+        // VIDEO FUNCTION
+        function showVideo(section) {
+            const videoContainer = document.getElementById(`video-container-${section}`);
+            const videoId = '3U1AhjEf7DM';
+            
+            // Hide all placeholders and show video
+            document.querySelectorAll('.video-placeholder').forEach(placeholder => {
+                placeholder.style.display = 'none';
+            });
+            
+            // Show video container
+            videoContainer.style.display = 'block';
+            
+            // Create YouTube embed
+            videoContainer.innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" 
+                    title="Video Pembelajaran HTML CSS Dasar"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+            
+            // Smooth scroll to video
+            videoContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // FEEDBACK SYSTEM
+        function getFeedbacks() {
+            const feedbacks = localStorage.getItem('websiteFeedbacks');
+            return feedbacks ? JSON.parse(feedbacks) : [];
+        }
+
+        function saveFeedback(feedback) {
+            const feedbacks = getFeedbacks();
+            feedbacks.push({
+                ...feedback,
+                id: Date.now(),
+                date: new Date().toLocaleString('id-ID')
+            });
+            localStorage.setItem('websiteFeedbacks', JSON.stringify(feedbacks));
+            updateFeedbackDisplay();
+        }
+
+        function updateFeedbackDisplay() {
+            const feedbacks = getFeedbacks();
+            const displayContainer = document.getElementById('feedback-display');
+            const totalFeedbacks = document.getElementById('total-feedbacks');
+            const adminTotal = document.getElementById('admin-total');
+            const adminAverage = document.getElementById('admin-average');
+            const conclusionCount = document.getElementById('conclusion-count');
+            const conclusionRating = document.getElementById('conclusion-rating');
+
+            totalFeedbacks.textContent = feedbacks.length;
+            adminTotal.textContent = feedbacks.length;
+            conclusionCount.textContent = feedbacks.length;
+
+            if (feedbacks.length > 0) {
+                const averageRating = (feedbacks.reduce((sum, fb) => sum + parseInt(fb.rating), 0) / feedbacks.length).toFixed(1);
+                adminAverage.textContent = averageRating;
+                conclusionRating.textContent = averageRating;
+
+                document.getElementById('nav-rating').textContent = averageRating;
+                document.getElementById('material-rating').textContent = averageRating;
+                document.getElementById('design-rating').textContent = averageRating;
+                document.getElementById('interactive-rating').textContent = averageRating;
+            }
+
+            if (feedbacks.length > 0) {
+                const latestFeedbacks = feedbacks.slice(-3).reverse();
+                displayContainer.innerHTML = latestFeedbacks.map(fb => `
+                    <div class="testimonial">
+                        <div class="rating-stars">${'★'.repeat(fb.rating)}${'☆'.repeat(5-fb.rating)}</div>
+                        <p>"${fb.feedback}"</p>
+                        <div class="user-info">- ${fb.name} (${fb.role}), ${fb.date}</div>
+                    </div>
+                `).join('');
+            } else {
+                displayContainer.innerHTML = '<p>Belum ada feedback. Jadilah yang pertama memberikan feedback!</p>';
+            }
+        }
+
+        function submitFeedback() {
+            const name = document.getElementById('name').value;
+            const role = document.getElementById('role').value;
+            const feedback = document.getElementById('feedback').value;
+            const rating = document.getElementById('rating').value;
+            
+            if(name && role && feedback && rating) {
+                saveFeedback({ name, role, feedback, rating });
+                alert(`Terima kasih ${name} atas feedbacknya!`);
+                document.getElementById('feedback-form').reset();
+            } else {
+                alert('Harap isi semua field sebelum mengirim!');
+            }
+        }
+
+        function showAllFeedbacks() {
+            const feedbacks = getFeedbacks();
+            const container = document.getElementById('all-feedbacks-container');
+            const list = document.getElementById('all-feedbacks-list');
+
+            if (feedbacks.length > 0) {
+                list.innerHTML = feedbacks.reverse().map(fb => `
+                    <div class="feedback-item">
+                        <strong>${fb.name}</strong> (${fb.role}) - ${fb.date}
+                        <div class="rating-stars">${'★'.repeat(fb.rating)}${'☆'.repeat(5-fb.rating)}</div>
+                        <p>${fb.feedback}</p>
+                    </div>
+                `).join('');
+                container.style.display = 'block';
+            } else {
+                alert('Belum ada feedback yang diterima.');
+            }
+        }
+
+        function exportFeedback() {
+            const feedbacks = getFeedbacks();
+            if (feedbacks.length === 0) {
+                alert('Tidak ada data untuk diexport.');
+                return;
+            }
+
+            let csv = 'Nama,Peran,Rating,Feedback,Tanggal\n';
+            feedbacks.forEach(fb => {
+                csv += `"${fb.name}","${fb.role}",${fb.rating},"${fb.feedback}","${fb.date}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('hidden', '');
+            a.setAttribute('href', url);
+            a.setAttribute('download', 'feedback_pengguna.csv');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function clearAllFeedbacks() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua feedback?')) {
+                localStorage.removeItem('websiteFeedbacks');
+                updateFeedbackDisplay();
+                document.getElementById('all-feedbacks-container').style.display = 'none';
+                alert('Semua feedback telah dihapus.');
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', updateFeedbackDisplay);
+    </script>
+</body>
+</html>
